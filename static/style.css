@@ -1,0 +1,32 @@
+:root{--paper:#eef2ea;--ink:#1d2b3a;--path:#9aa7b4;--route:#e08a00;--start:#1f7a4d;--end:#b5382f;--panel:#fff;--line:#d3dbcf}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);line-height:1.5}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+h1{margin:0 0 6px;font-size:2rem}
+header p{margin:0;max-width:60ch}
+main{display:grid;grid-template-columns:320px 1fr;gap:20px;max-width:1100px;margin:auto;padding:20px}
+.panel,.map-wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-weight:bold;margin:12px 0 4px}
+select,button{width:100%;padding:10px;font:inherit;border-radius:6px;border:1px solid #aab6a5}
+.check{display:flex;gap:8px;align-items:center;font-weight:normal}
+.check input{width:auto}
+button{margin-top:14px;background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer}
+button:hover{background:#2f4660}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+#result{margin-top:16px;padding:12px;border-left:4px solid var(--line);background:#f7f9f5}
+#result.error{border-color:var(--end)}#result.ok{border-color:var(--start)}
+#result p{margin:4px 0}
+svg{width:100%;height:auto;background:#f7f9f5;border-radius:8px}
+.edge{stroke:var(--path);stroke-width:3}
+.edge.steps{stroke-dasharray:7 6;stroke:#c98d8d}
+.edge.route{stroke:var(--route);stroke-width:7;stroke-dasharray:none;stroke-linecap:round}
+.dist{font-size:12px;fill:#5b6b7a;paint-order:stroke;stroke:#f7f9f5;stroke-width:4px}
+.node circle{fill:#fff;stroke:var(--ink);stroke-width:3}
+.node.onroute circle{stroke:var(--route)}
+.node.start circle{fill:var(--start);stroke:var(--start)}
+.node.end circle{fill:var(--end);stroke:var(--end)}
+.node text{font-size:13px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:#f7f9f5;stroke-width:4px}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:16px;padding:0;margin:10px 0 0;font-size:.9rem}
+.l{display:inline-block;width:26px;height:0;border-top:4px solid;vertical-align:middle;margin-right:6px}
+.l.path{border-color:var(--path)}.l.steps{border-color:#c98d8d;border-top-style:dashed}.l.route{border-color:var(--route)}
+@media(max-width:800px){main{grid-template-columns:1fr}}

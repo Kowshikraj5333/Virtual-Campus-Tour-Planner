@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Campus Tour Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Virtual Campus Tour Planner</h1>
+    <p>Find the shortest walking route between any two places on campus, or switch on accessible mode to avoid stairs and steep paths.</p>
+  </header>
+  <main>
+    <section class="panel">
+      <label for="start">Starting location</label>
+      <select id="start"></select>
+      <label for="end">Destination</label>
+      <select id="end"></select>
+      <label class="check"><input type="checkbox" id="accessible"> Accessible route</label>
+      <button id="find">Find route</button>
+      <div id="result" aria-live="polite">Pick two locations to see a route.</div>
+    </section>
+    <section class="map-wrap">
+      <svg id="map" viewBox="0 0 800 520" role="img" aria-label="Campus map"></svg>
+      <ul class="legend">
+        <li><i class="l path"></i> Walkway</li>
+        <li><i class="l steps"></i> Not wheelchair-friendly</li>
+        <li><i class="l route"></i> Your route</li>
+      </ul>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
