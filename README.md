@@ -11,7 +11,6 @@ Requires Python 3.9+.
     pip install -r requirements.txt
     python app.py
 
-Open http://127.0.0.1:5000 in your browser. Run the tests with `python test_app.py`.
 
 ## What each file does
 | File | Purpose |
